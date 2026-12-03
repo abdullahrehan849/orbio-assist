@@ -789,6 +789,144 @@ html,body{overflow-x:clip}
   .hero-grid>div:first-child::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 38C70 8 150 6 230 28S350 50 400 18V60H0Z' fill='%23dcebfa' fill-opacity='.85'/%3E%3Cpath d='M0 50C90 26 170 30 250 46S360 52 400 36V60H0Z' fill='%23fff'/%3E%3C/svg%3E") bottom/100% 46px no-repeat!important;top:-64px;bottom:-14px}
   .hero p.tagline{max-width:100%!important}
 }
+
+/* ---- reviews slider ---- */
+#reviewsSection{background:linear-gradient(180deg,#eef5fd 0%,#e3eefb 100%)!important;position:relative;overflow:hidden}
+#reviewsSection::before,#reviewsSection::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(20,89,168,.12),rgba(20,89,168,0) 70%)}
+#reviewsSection::before{width:420px;height:420px;left:-140px;top:-120px}
+#reviewsSection::after{width:480px;height:480px;right:-160px;bottom:-200px}
+#reviewsSection .wrap{position:relative;z-index:1}
+#reviews{display:block!important;grid-template-columns:none!important}
+.rv-wrap{display:flex;align-items:center;gap:14px}
+.rv-view{flex:1;min-width:0;overflow:hidden;border-radius:20px}
+.rv-track{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.rv-track .rev{flex:0 0 100%;box-sizing:border-box;padding:28px 26px!important;margin:0 8px;min-width:0;background:#fff!important;border:1px solid #cfe0f2!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(20,89,168,.12)!important;position:relative;min-height:230px}
+.rv-track .rev::before{content:"\201C";position:absolute;right:20px;top:2px;font:700 76px/1 Georgia,serif;color:#d6e6f8}
+.rv-track .rev .stars{color:#f5a623!important;font-size:1.35rem;letter-spacing:3px}
+.rv-arrow{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1.5px solid #b9d3ee;background:#fff;color:#1459a8;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px;box-shadow:0 4px 12px rgba(20,89,168,.14);transition:background .2s,color .2s}
+.rv-arrow:hover{background:#1459a8;color:#fff}
+.rv-dots{display:flex;justify-content:center;gap:9px;margin-top:20px;flex-wrap:wrap}
+.rv-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#b9d3ee;cursor:pointer;transition:width .25s,background .25s}
+.rv-dot.on{width:28px;background:#1459a8}
+@media(max-width:600px){.rv-wrap{gap:6px}.rv-arrow{flex-basis:36px;width:36px;height:36px;font-size:24px}.rv-track .rev{margin:0 4px;padding:24px 18px!important;min-height:0}}
+@media(prefers-reduced-motion:reduce){.rv-track{transition:none}}
+
+/* ---- reviews: tilted cards with blue back layer ---- */
+#reviewsSection{background:#fff linear-gradient(180deg,#f6faff,#eaf2fc)!important}
+#reviewsSection::before,#reviewsSection::after{display:none!important}
+#reviewsSection{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600' preserveAspectRatio='none'%3E%3Cpath d='M-20 520C150 380 250 600 420 460S650 300 800 420 1050 560 1220 330' fill='none' stroke='%232f63c4' stroke-opacity='.35' stroke-width='2' stroke-dasharray='8 8'/%3E%3C/svg%3E"),linear-gradient(180deg,#f6faff,#eaf2fc)!important;background-size:100% 100%,auto!important}
+#reviews{background:#fff;border:2px solid #2f63c4;border-radius:24px;padding:26px 14px 22px;box-shadow:0 14px 36px rgba(20,89,168,.12)}
+.rv-view{overflow:hidden;padding:22px 16px 34px;margin:-6px 0}
+.rv-track .rev{margin:0 14px;overflow:visible;isolation:isolate;border:1.5px solid #2f63c4!important;box-shadow:none!important;border-radius:22px!important;min-height:250px;transform:rotate(-1.8deg);transform-origin:50% 60%}
+.rv-track .rev:nth-child(even){transform:rotate(1.8deg)}
+.rv-track .rev::after{content:"";position:absolute;inset:0;z-index:-1;background:#2f63c4;border-radius:22px;transform:translate(12px,14px) rotate(2.4deg)}
+.rv-track .rev:nth-child(even)::after{transform:translate(-12px,14px) rotate(-2.4deg)}
+.rv-track .rev::before{right:22px;top:4px;color:#cfe0f8}
+.rev-head{display:flex;align-items:center;gap:12px}
+.rev-av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 1.05rem/1 Arial,sans-serif;letter-spacing:.5px;color:#fff;background:linear-gradient(135deg,#1459a8,#4a90e2);border:3px solid #fff;box-shadow:0 0 0 2px #2f63c4}
+.rev-head b{display:block;font-size:1.05rem;color:#0a2a4a;margin-bottom:2px}
+.rev-head .stars{font-size:1.15rem!important;letter-spacing:2px}
+@media(max-width:600px){#reviews{padding:18px 6px 16px;border-radius:20px}.rv-view{padding:18px 8px 30px}.rv-track .rev{margin:0 10px;transform:rotate(-1.2deg);min-height:0}.rv-track .rev:nth-child(even){transform:rotate(1.2deg)}.rv-track .rev::after{transform:translate(9px,11px) rotate(1.8deg)}.rv-track .rev:nth-child(even)::after{transform:translate(-9px,11px) rotate(-1.8deg)}}
+
+.rv-track .rev{background:transparent!important;border:0!important}
+.rv-track .rev::before{content:""!important;position:absolute;inset:0;z-index:-1;background:#fff;border:1.5px solid #2f63c4;border-radius:22px;font:inherit;color:inherit;right:0;top:0}
+.rv-track .rev::after{z-index:-2}
+.rev-head{position:relative}
+.rev-head::after{content:"\201C";position:absolute;right:0;top:-12px;font:700 70px/1 Georgia,serif;color:#cfe0f8}
+
+.rv-track .rev{margin:0 32px}
+@media(max-width:600px){.rv-view{padding:18px 6px 30px}.rv-track .rev{margin:0 24px}}
+
+@media(max-width:600px){.rv-view{padding:18px 4px 30px}.rv-track .rev{margin:0 16px;padding:22px 16px!important}.rev-head::after{display:none}.rv-arrow{flex-basis:32px;width:32px;height:32px;font-size:22px}.rv-wrap{gap:4px}#reviews{padding:16px 4px 14px}}
+
+/* ---- hero: extra polish ---- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(760px 420px at 92% 6%,rgba(120,175,238,.42),rgba(120,175,238,0) 70%),radial-gradient(520px 360px at 2% 98%,rgba(255,214,102,.22),rgba(255,214,102,0) 70%),linear-gradient(180deg,#fcfeff 0%,#eef5fd 100%)!important}
+.hero::before{display:block!important;content:""!important;position:absolute;inset:0;z-index:0;background:radial-gradient(rgba(20,89,168,.16) 1.4px,transparent 1.6px) 0 0/26px 26px;-webkit-mask-image:linear-gradient(115deg,transparent 35%,#000 100%);mask-image:linear-gradient(115deg,transparent 35%,#000 100%);filter:none!important;background-position:0 0}
+.hero .blob{display:block!important}
+.hero h1{font-weight:900!important;letter-spacing:-.02em}
+.hero h1 .blue{background:linear-gradient(95deg,#0f4c9e 0%,#2f80ed 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none!important;position:relative}
+.hero .btn-primary{background:linear-gradient(135deg,#1459a8,#2f80ed)!important;border-color:transparent!important;box-shadow:0 10px 24px rgba(20,89,168,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s,box-shadow .2s}
+.hero .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,89,168,.42)}
+.hero .btn-outline{background:#fff!important;border:2px solid #2f80ed!important;box-shadow:0 6px 16px rgba(20,89,168,.12);transition:transform .2s}
+.hero .btn-outline:hover{transform:translateY(-2px)}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px}
+.hero-trust span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #cfe0f2;border-radius:999px;padding:7px 14px;box-shadow:0 4px 12px rgba(20,89,168,.08);color:#0a2a4a;font-weight:700}
+.hero-trust span+span{border-left:1px solid #cfe0f2!important;margin-left:0!important;padding-left:14px!important}
+.hero-trust span::before{content:"\2713";color:#fff;background:linear-gradient(135deg,#1f9d6b,#2bc48a);width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:.7rem;font-weight:900}
+.phones .phone{box-shadow:0 30px 60px rgba(20,60,120,.28),0 0 0 1px rgba(20,89,168,.08)!important}
+.phones::before{content:"";position:absolute;inset:8% 4% 4% 4%;border-radius:50%;background:radial-gradient(circle,rgba(47,128,237,.28),rgba(47,128,237,0) 68%);z-index:-1;filter:blur(8px)}
+@media(prefers-reduced-motion:no-preference){.phones .pa{animation:phFloat 6s ease-in-out infinite}.phones .pb{animation:phFloat 6s ease-in-out -3s infinite}}
+@keyframes phFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media(max-width:860px){
+  .hero-grid>div:first-child::before{background:none!important}
+  .hero h1{font-size:min(1.75rem,7.1vw)!important;max-width:100%!important}
+  .hero-trust{font-size:min(.82rem,3.4vw)!important}
+  .hero-trust span{padding:6px 11px}
+  .hero-trust span+span{margin-left:0!important}
+}
+
+.phones::before{display:none!important}
+.hero h1 br.mbr{display:inline!important}
+@media(min-width:861px){.hero h1{font-size:clamp(2.2rem,3.7vw,3.2rem)!important;line-height:1.14}}
+
+@media(min-width:861px){.phones{overflow:visible!important}.phones .phone{box-shadow:0 24px 48px rgba(20,60,120,.22)!important}}
+@media(min-width:861px){.hero h1{font-size:clamp(1.9rem,3.2vw,2.9rem)!important}}
+
+/* ---- what we do: 4-card carousel ---- */
+.wd{padding-block:64px;background:linear-gradient(180deg,#fff 0%,#f3f8fd 100%)}
+.wd .sec-head{text-align:center;max-width:760px;margin:0 auto 34px}
+.wd .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.2;color:#0a2a4a;font-weight:800;margin:10px 0 12px}
+.wd .sec-head p{color:#3a4a5e;font-size:1.05rem;margin:0}
+.wd-wrap{display:flex;align-items:center;gap:14px}
+.wd-view{flex:1;min-width:0;overflow:hidden;padding:8px 2px 26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.wd-view:active{cursor:grabbing}
+.wd-track{display:flex;align-items:stretch;gap:24px;will-change:transform}
+.wd-card{flex:0 0 auto;display:flex;flex-direction:column;border-radius:24px;background:#fff;border:1px solid #d6e3f1;box-shadow:0 10px 24px rgba(10,42,74,.10);overflow:hidden;min-width:0}
+.wd-head{background:var(--hc);color:#fff;padding:22px 24px 24px}
+.wd-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.wd-ic{width:40px;height:40px;color:var(--ic)}
+.wd-num{font-size:.8rem;font-weight:700;letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 12px}
+.wd-head h3{margin:0 0 10px;font-size:1.5rem;line-height:1.2;color:#fff;font-weight:800}
+.wd-head p{margin:0;font-size:.98rem;line-height:1.55;color:rgba(255,255,255,.86)}
+.wd-body{padding:22px 24px 26px;background:#fff;flex:1}
+.wd-body h4{margin:0 0 14px;font-size:1.05rem;color:#0a2a4a;font-weight:800}
+.wd-body ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.wd-body li{position:relative;padding-left:30px;font-size:.97rem;line-height:1.4;color:#14283f;font-weight:600}
+.wd-body li::before{content:"\2713";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--hc);color:var(--ic);display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.wd-sup{margin:16px 0 0;padding-top:14px;border-top:1px solid #e3ecf6;font-size:.88rem;line-height:1.5;color:#445670}
+.wd-note{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#f6effb;border-left:4px solid var(--hc);font-size:.9rem;font-style:italic;color:#3b2a49;font-weight:600}
+.wd-arrow{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:1.5px solid #b9d3ee;background:#fff;color:#1459a8;font-size:30px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px;box-shadow:0 5px 14px rgba(20,89,168,.16);transition:background .2s,color .2s}
+.wd-arrow:hover{background:#1459a8;color:#fff}
+.wd-dots{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.wd-dot{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#b9d3ee;cursor:pointer;transition:width .25s,background .25s}
+.wd-dot.on{width:30px;background:#1459a8}
+@media(max-width:700px){.wd{padding-block:44px}.wd-wrap{gap:4px}.wd-arrow{flex-basis:34px;width:34px;height:34px;font-size:24px}.wd-head{padding:18px 18px 20px}.wd-head h3{font-size:1.3rem}.wd-body{padding:18px 18px 22px}}
+@media(prefers-reduced-motion:reduce){.wd-track{transition:none!important}}
+
+/* ---- what we do: wider, more compact cards ---- */
+.wd .wrap{max-width:1380px}
+.wd-head{padding:18px 22px 20px}
+.wd-top{margin-bottom:12px}
+.wd-ic{width:34px;height:34px}
+.wd-head h3{font-size:1.42rem;margin:0 0 8px}
+.wd-head p{font-size:.95rem;line-height:1.5}
+.wd-body{padding:18px 22px 22px}
+.wd-body h4{margin:0 0 12px;font-size:1rem}
+.wd-body ul{gap:9px}
+.wd-body li{font-size:.95rem}
+.wd-card.wd-wide .wd-body ul{grid-template-columns:1fr 1fr;gap:10px 22px}
+.wd-sup{margin-top:14px;padding-top:12px}
+.wd-note{margin-top:10px}
+@media(max-width:700px){
+  .wd .wrap{padding-inline:16px}
+  .wd-wrap{display:block;position:relative;gap:0}
+  .wd-view{padding:6px 0 20px}
+  .wd-arrow{position:absolute;bottom:-50px;top:auto;width:36px;height:36px;flex:none;font-size:24px;z-index:2}
+  .wd-prev{left:calc(50% - 96px)}.wd-next{right:calc(50% - 96px)}
+  .wd-dots{margin-top:14px;height:36px;align-items:center}
+  .wd-head{padding:16px 18px 18px}.wd-head h3{font-size:1.28rem}
+  .wd-body{padding:16px 18px 20px}
+}
 </style>
 </head>
 <body>
@@ -823,7 +961,7 @@ html,body{overflow-x:clip}
       <div class="hero-grid">
         <div>
           <span class="eyebrow">UK registered &bull; ICO registered</span>
-          <h1>Your UK Business,<br class="mbr"> <span class="blue">Run Without You</span> Doing<br class="mbr"> The Boring Work.</h1>
+          <h1>You Run Your Business.<br class="mbr"> <span class="blue">We Grow It</span><br class="mbr"> Behind You.</h1>
           <p class="tagline">One dedicated assistant for inbox, diary, customers, CRM and admin. You focus on growth, we handle the rest. Live in 72 hours.</p>
           <div class="cta-row">
             <button class="btn btn-primary" data-proposal>Send My Enquiry</button>
@@ -892,7 +1030,7 @@ html,body{overflow-x:clip}
     <div class="wrap">
       <h2>See Your Assistant at Work, Not Your Data</h2>
       <p>If you wish, you can watch your assigned assistant at their desk through an optional live view. The camera faces the assistant, never the screen, so your information is not shown or recorded. It is an optional extra, agreed in your proposal.</p>
-      <figure class="live-card"><span class="live-badge"><i></i>LIVE</span><img src="assets/images/live-monitoring.jpg?v=20261127" alt="An ORBIO ASSIST workstation" width="900" height="1200" loading="lazy"></figure>
+      <figure class="live-card"><img src="assets/images/live-monitoring.jpg?v=20261127" alt="An ORBIO ASSIST workstation" width="900" height="1200" loading="lazy"></figure>
       <ul class="lv-points">
         <li><b>Camera faces the assistant</b><span>Placed in front of the computer, so the screen is out of view.</span></li>
         <li><b>Video only, no audio</b><span>No calls or conversations are picked up.</span></li>
@@ -920,11 +1058,15 @@ html,body{overflow-x:clip}
     </div>
   </section>
 
-  <section id="bundles">
+  <section id="bundles" class="wd">
     <div class="wrap">
-      <div class="sec-head"><span class="kicker">What We Do</span><h2>Three ways we take work off your desk</h2></div>
-      <div class="bundles" id="bundles-grid"></div>
-      <details class="allsvc"><summary>See all services</summary><div class="chips plain" id="homeServiceChips"></div></details>
+      <div class="sec-head"><span class="kicker">What We Do</span><h2>The Right Support. For Every Part of Your Business.</h2><p>From daily operations to customer relationships and digital growth, we provide dedicated support built around your business.</p></div>
+      <div class="wd-wrap" role="region" aria-roledescription="carousel" aria-label="What we do">
+        <button type="button" class="wd-arrow wd-prev" aria-label="Previous">&#8249;</button>
+        <div class="wd-view"><div class="wd-track"><article class="wd-card" style="--hc:#142D4B;--ic:#B9D9FF"><div class="wd-head"><div class="wd-top"><svg class="wd-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="13" width="28" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15 13v-2.5A2.5 2.5 0 0 1 17.5 8h5A2.5 2.5 0 0 1 25 10.5V13M6 22h28M18 22v3h4v-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wd-num">01 / 04</span></div><h3>Business Administration &amp; Operations</h3><p>We take care of the essential tasks that keep your business organised and moving.</p></div><div class="wd-body"><h4>What&rsquo;s Included</h4><ul><li>Administrative Support</li><li>Executive &amp; Personal Assistance</li><li>Recruitment &amp; HR Administration</li><li>Finance &amp; Bookkeeping Administration</li><li>Research, Reporting &amp; Data Management</li><li>Operations &amp; Project Coordination</li></ul></div></article><article class="wd-card" style="--hc:#174B58;--ic:#BCECEB"><div class="wd-head"><div class="wd-top"><svg class="wd-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 23v-3a13 13 0 0 1 26 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="5" y="21" width="7" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="28" y="21" width="7" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M31.5 32c0 3-3 4.5-8 4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="wd-num">02 / 04</span></div><h3>Customer &amp; Client Experience</h3><p>Every enquiry matters. We help you deliver reliable communication and a smooth customer experience.</p></div><div class="wd-body"><h4>What&rsquo;s Included</h4><ul><li>Customer Service &amp; Client Support</li><li>Call Handling &amp; Booking Support</li><li>Appointment &amp; Diary Management</li></ul></div></article><article class="wd-card" style="--hc:#34335E;--ic:#D7D1FF"><div class="wd-head"><div class="wd-top"><svg class="wd-ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 33h28M10 28V21M18 28V15M26 28V19M34 28V9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M8 17l8-6 7 4 11-8M28 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wd-num">03 / 04</span></div><h3>Sales &amp; Business Development</h3><p>Keep your leads, customer relationships and online business activities on track.</p></div><div class="wd-body"><h4>What&rsquo;s Included</h4><ul><li>Lead Generation &amp; Prospect Research</li><li>Sales &amp; Business Development Support</li><li>CRM &amp; Database Management</li><li>Order &amp; Listing Management</li></ul></div></article><article class="wd-card" style="--hc:#51405F;--ic:#F0D5FF"><div class="wd-head"><div class="wd-top"><svg class="wd-ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="20" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="28" cy="12" r="1.8" fill="currentColor"/></svg><span class="wd-num">04 / 04</span></div><h3>Social Media &amp; Digital Marketing</h3><p>You run the business. We run your socials. Build a consistent digital presence.</p></div><div class="wd-body"><h4>What&rsquo;s Included</h4><ul><li>Social Media Management</li><li>Digital Marketing Assistance</li></ul><p class="wd-sup">Instagram &amp; Facebook management, content planning, consistent posting and growth and performance tracking for small businesses and brands.</p><p class="wd-note">&ldquo;Reach isn&rsquo;t revenue. We track what turns into enquiries.&rdquo;</p></div></article></div></div>
+        <button type="button" class="wd-arrow wd-next" aria-label="Next">&#8250;</button>
+      </div>
+      <div class="wd-dots" role="tablist" aria-label="Choose card"></div>
     </div>
   </section>
 
@@ -1026,7 +1168,7 @@ html,body{overflow-x:clip}
   </div>
   <section>
     <div class="wrap">
-      <div class="sec-head"><span class="kicker">Services</span><h2>Select your area of support</h2><p>Prefer a simple summary? See our <a href="#bundles">three bundles</a> and <a href="#pricing">pricing</a>.</p></div>
+      <div class="sec-head"><span class="kicker">Services</span><h2>Select your area of support</h2><p>Prefer a simple summary? See our <a href="#bundles">service areas</a> and <a href="#pricing">pricing</a>.</p></div>
       <div class="svc-grid" id="svcGrid"></div>
       <div class="band" style="margin-top:44px">
         <div><h2>Tell Us About Your Business</h2><p>Send an enquiry or book a 15-minute call. Tell us about your industry and what you need, and we will contact you.</p></div>
@@ -1267,13 +1409,53 @@ $$(".js-wa").forEach(function(a){var t=a.getAttribute("data-text");a.href="https
 $$(".js-ico-link").forEach(function(a){a.href=ICO_URL;});
 
 /* ---------- render sections ---------- */
-$("#homeServiceChips").innerHTML=SERVICES.map(function(s){return '<button type="button" class="chip" data-proposal data-service="'+esc(s.t)+'">'+esc(s.t)+'</button>';}).join("");
-$("#bundles-grid").innerHTML=BUNDLES.map(function(g){return '<article class="bundle"><h3>'+esc(g.t)+'</h3><p>'+esc(g.d)+'</p><ul>'+g.items.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul><details><summary>See what&rsquo;s included</summary><ul class="more">'+g.more.map(function(i){return '<li>'+esc(i)+'</li>';}).join("")+'</ul></details></article>';}).join("");
+(function(){
+  var sec=$("#bundles"),view=sec.querySelector(".wd-view"),track=sec.querySelector(".wd-track"),dotsEl=sec.querySelector(".wd-dots");
+  var orig=[].slice.call(track.children),N=orig.length,RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cl(){return orig.map(function(c){var k=c.cloneNode(true);k.setAttribute("aria-hidden","true");return k;});}
+  var f1=document.createDocumentFragment();cl().forEach(function(k){f1.appendChild(k);});track.insertBefore(f1,track.firstChild);
+  cl().forEach(function(k){track.appendChild(k);});
+  var all=[].slice.call(track.children),idx=N,w=300,G=20,step=320,drag=0,busy=false,paused=false,timer=null;
+  for(var d=0;d<N;d++){var b=document.createElement("button");b.type="button";b.className="wd-dot";b.setAttribute("aria-label","Show card "+(d+1));(function(d){b.onclick=function(){var m=((idx%N)+N)%N;go(d-m);};})(d);dotsEl.appendChild(b);}
+  function upd(){var m=((idx%N)+N)%N;[].forEach.call(dotsEl.children,function(e,i){e.classList.toggle("on",i===m);});}
+  function pos(anim){track.style.transition=(anim&&!RM)?"transform .7s cubic-bezier(.4,0,.2,1)":"none";track.style.transform="translateX("+(-idx*step+drag)+"px)";}
+  function layout(){var V=view.clientWidth;G=V>=900?24:16;w=V>=900?(V-2*G)/2.14:(V-G)/1.08;all.forEach(function(c){c.style.width=w+"px";c.classList.toggle("wd-wide",w>=470);});track.style.gap=G+"px";step=w+G;pos(false);upd();}
+  function fix(){if(idx>=2*N)idx-=N;else if(idx<N)idx+=N;busy=false;pos(false);upd();}
+  function go(dl){if(busy||!dl)return;busy=true;idx+=dl;pos(true);upd();if(RM)fix();else setTimeout(function(){if(busy)fix();},780);restart();}
+  track.addEventListener("transitionend",function(e){if(e.target===track&&busy)fix();});
+  sec.querySelector(".wd-prev").onclick=function(){go(-1);};sec.querySelector(".wd-next").onclick=function(){go(1);};
+  function restart(){clearInterval(timer);if(RM)return;timer=setInterval(function(){if(!paused&&!document.hidden)go(1);},5000);}
+  var wrap=sec.querySelector(".wd-wrap");
+  wrap.addEventListener("mouseenter",function(){paused=true;});wrap.addEventListener("mouseleave",function(){paused=false;});
+  wrap.addEventListener("focusin",function(){paused=true;});wrap.addEventListener("focusout",function(){paused=false;});
+  var sx=null,moved=false;
+  view.addEventListener("pointerdown",function(e){if(busy||(e.pointerType==="mouse"&&e.button!==0))return;sx=e.clientX;moved=false;paused=true;});
+  view.addEventListener("pointermove",function(e){if(sx===null)return;var dx=e.clientX-sx;if(Math.abs(dx)>6){moved=true;try{view.setPointerCapture(e.pointerId);}catch(x){}}if(moved){drag=dx;pos(false);}});
+  function end(e){if(sx===null)return;var dx=drag;sx=null;drag=0;paused=e&&e.pointerType==="mouse"?wrap.matches(":hover"):false;if(moved&&Math.abs(dx)>w*.15){go(dx<0?1:-1);}else{pos(true);}moved=false;}
+  view.addEventListener("pointerup",end);view.addEventListener("pointercancel",end);
+  window.addEventListener("resize",layout);if(window.ResizeObserver){new ResizeObserver(function(){if(view.clientWidth&&!busy)layout();}).observe(view);}layout();restart();
+})();
 $("#whyCards").innerHTML=WHY.map(function(p){return '<div class="pillar"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1459a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><h3>'+esc(p[0])+'</h3><p>'+esc(p[1])+'</p></div>';}).join("");
 var REVIEWS=[{"rating": 5, "name": "Raja Taxi Scotland", "role": "Taxi Dispatching", "text": "Orbio Assist has been handling our booking calls and dispatch support really well. Calls are answered promptly, usually within three rings, and bookings are passed to drivers accurately. Journey updates and customer enquiries are also handled efficiently."}, {"rating": 5, "name": "Royal Nawab", "role": "Restaurant Management", "text": "Orbio Assist has been a great help with handling customer calls, table reservations and enquiries. The team knows how to deal with customers politely, especially when handling complaints or busy periods. It has made our front-desk operations much smoother."}, {"rating": 5, "name": "PFG Group", "role": "Restaurant Operations", "text": "The team has helped us manage incoming calls, takeaway orders, reservation enquiries and customer follow-ups. They communicate clearly with customers and handle busy service periods professionally."}, {"rating": 5, "name": "Taskaler", "role": "E-commerce Management", "text": "Orbio Assist has supported our product research, listing management and order processing. Product hunting has been particularly helpful, and orders and customer queries are handled quickly and accurately."}, {"rating": 5, "name": "Be More Remote", "role": "Property Management", "text": "Orbio Assist has helped with uploading property listings, updating availability, managing enquiries and keeping property records up to date. We also receive regular updates, which makes managing our properties easier."}, {"rating": 5, "name": "Nycto", "role": "IT & Software Support", "text": "Orbio Assist has provided useful support with software administration, CRM updates, system monitoring and managing support requests. Their team keeps records organised and follows up on outstanding tasks."}, {"rating": 5, "name": "Bright Minds BPO", "role": "Operations Management", "text": "Orbio Assist has helped us manage daily operational tasks, maintain records, coordinate workflows and follow up on pending work. Their support has made our back-office processes more organised."}, {"rating": 5, "name": "A&H BPO Services", "role": "Claims Processing", "text": "Orbio Assist has been helpful with completing claim forms, entering customer information, checking supporting documents and updating claim records. Their attention to detail and timely follow-ups have been valuable to our workflow."}];
 function stars(n){var s="";for(var i=1;i<=5;i++){s+=i<=n?"&#9733;":"&#9734;";}return s;}
 if(REVIEWS.length){
-  $("#reviews").innerHTML=REVIEWS.map(function(r){return '<figure class="rev"><div class="stars" aria-label="'+(r.rating||5)+' out of 5 stars">'+stars(r.rating||5)+'</div><blockquote>&ldquo;'+esc(r.text)+'&rdquo;</blockquote><figcaption><b>'+esc(r.name||"Verified client")+'</b>'+'</figcaption></figure>';}).join("");
+  var cards=REVIEWS.map(function(r){var nm=r.name||"Verified client",ini=nm.replace(/[^A-Za-z ]/g,"").trim().split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join("").toUpperCase();return '<figure class="rev"><div class="rev-head"><span class="rev-av" aria-hidden="true">'+esc(ini)+'</span><div><b>'+esc(nm)+'</b><div class="stars" aria-label="'+(r.rating||5)+' out of 5 stars">'+stars(r.rating||5)+'</div></div></div><blockquote>&ldquo;'+esc(r.text)+'&rdquo;</blockquote></figure>';}).join("");
+  $("#reviews").innerHTML='<div class="rv-wrap"><button type="button" class="rv-arrow rv-prev" aria-label="Previous review">&#8249;</button><div class="rv-view"><div class="rv-track">'+cards+'</div></div><button type="button" class="rv-arrow rv-next" aria-label="Next review">&#8250;</button></div><div class="rv-dots" role="tablist"></div>';
+  (function(){
+    var root=$("#reviews"),track=root.querySelector(".rv-track"),dots=root.querySelector(".rv-dots"),view=root.querySelector(".rv-view"),n=REVIEWS.length,per=1,page=0,pages=1,timer=null;
+    function calc(){per=window.innerWidth>=900?2:1;pages=Math.ceil(n/per);if(page>=pages)page=0;
+      dots.innerHTML="";for(var i=0;i<pages;i++){var d=document.createElement("button");d.type="button";d.className="rv-dot";d.setAttribute("aria-label","Go to review "+(i+1));(function(i){d.onclick=function(){go(i,true);};})(i);dots.appendChild(d);}
+      [].forEach.call(track.children,function(c){var m=parseFloat(getComputedStyle(c).marginLeft)||0;c.style.flex="0 0 calc("+(100/per)+"% - "+(m*2)+"px)";});go(page,false);}
+    function go(p,user){page=(p+pages)%pages;track.style.transform="translateX(-"+(page*100)+"%)";
+      [].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i===page);});if(user)restart();}
+    function restart(){clearInterval(timer);timer=setInterval(function(){go(page+1,false);},5000);}
+    root.querySelector(".rv-prev").onclick=function(){go(page-1,true);};
+    root.querySelector(".rv-next").onclick=function(){go(page+1,true);};
+    var sx=null;view.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;clearInterval(timer);},{passive:true});
+    view.addEventListener("touchend",function(e){if(sx!==null){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(page+(dx<0?1:-1),true);else restart();}sx=null;},{passive:true});
+    root.addEventListener("mouseenter",function(){clearInterval(timer);});root.addEventListener("mouseleave",restart);
+    window.addEventListener("resize",calc);calc();restart();
+  })();
   $("#reviewsSection").hidden=false;
 }
 $("#footServices").innerHTML=SERVICES.slice(0,8).map(function(s){return '<li><a href="#services">'+esc(s.t)+'</a></li>';}).join("")+'<li><a href="#services">View all services</a></li>';
